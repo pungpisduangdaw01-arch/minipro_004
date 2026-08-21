@@ -19,21 +19,15 @@ st.caption("ข้อมูลผู้จัดทำ MiniProject Machine Learn
 st.markdown("---")
 
 # ==========================================
-# โหลดรูปภาพจากโฟลเดอร์ img/aa.*
+# โหลดรูปภาพจาก pages/img/aa.jpg
 # ==========================================
 photo_b64 = ""
-img_mime = "jpeg" # Default MIME type
 
-# ชี้ Path ไปที่โฟลเดอร์ img ด้านนอก
-base_dir = Path(__file__).resolve().parent.parent / "img"
+# Path ชี้ตรงไปที่โฟลเดอร์ img ซึ่งอยู่ระดับเดียวกับไฟล์ในโฟลเดอร์ pages
+photo_path = Path(__file__).resolve().parent / "img" / "aa.jpg"
 
-# ค้นหาไฟล์ชื่อ aa ไม่ว่าจะนามสกุล .jpg, .jpeg, หรือ .png
-for ext in [".jpg", ".jpeg", ".png", ".JPG", ".PNG"]:
-    photo_path = base_dir / f"aa{ext}"
-    if photo_path.exists():
-        photo_b64 = base64.b64encode(photo_path.read_bytes()).decode()
-        img_mime = "png" if ext.lower() == ".png" else "jpeg"
-        break
+if photo_path.exists():
+    photo_b64 = base64.b64encode(photo_path.read_bytes()).decode()
 
 # ==========================================
 # ส่วนแสดงข้อมูลผู้จัดทำ
@@ -44,13 +38,10 @@ with col1:
     st.subheader("👤 ข้อมูลผู้จัดทำ")
     
     if photo_b64:
-        # กำหนดรูปแบบ Data URI สำหรับ Base64 ให้ถูกต้อง
-        img_src = f"data:image/{img_mime};base64,{photo_b64}"
-        
         st.markdown(
             f'''
             <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
-                <img src="{img_src}" 
+                <img src="data:image/jpeg;base64,{photo_b64}" 
                      style="width: 180px; 
                             height: 180px; 
                             border-radius: 50%; 
@@ -62,7 +53,7 @@ with col1:
             unsafe_allow_html=True
         )
     else:
-        st.warning("⚠️ ไม่พบรูปภาพ `aa` ในโฟลเดอร์ `img` กรุณาเช็กชื่อและตำแหน่งไฟล์")
+        st.error(f"❌ ไม่พบรูปภาพที่: {photo_path}")
 
     st.markdown("""
     - **ชื่อ-นามสกุล:** ชิษณุพงศ์ เกตุพูนทอง
