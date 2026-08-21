@@ -5,55 +5,65 @@ import streamlit as st
 # ตั้งค่าหน้าเว็บ
 st.set_page_config(page_title="ผู้พัฒนา | MiniProject", page_icon="📌", layout="wide")
 
+# 🌸 ตกแต่งธีมสีชมพู (Pink Theme)
+st.markdown("""
+    <style>
+    .stApp { background-color: #FFF5F7; }
+    h1, h2, h3, h4, h5, h6 { color: #D81B60 !important; }
+    </style>
+""", unsafe_allow_html=True)
+
 st.title("📌 ผู้พัฒนาโปรเจกต์")
 st.caption("ข้อมูลผู้จัดทำ MiniProject Machine Learning: Student Dropout Prediction")
 
 st.markdown("---")
 
 # ==========================================
-# จัดการรูปภาพผู้พัฒนา
+# โหลดรูปภาพจากโฟลเดอร์ img/aa.*
 # ==========================================
-# วิธีที่ 1: โหลดจากไฟล์รูปภาพในเครื่อง (วางรูปไว้ที่assets/2.jpg)
 photo_b64 = ""
-photo_path = Path(__file__).resolve().parent.parent / "assets" / "2.jpg"
+img_mime = "jpeg" # Default MIME type
 
-if photo_path.exists():
-    photo_b64 = base64.b64encode(photo_path.read_bytes()).decode()
+# ชี้ Path ไปที่โฟลเดอร์ img ด้านนอก
+base_dir = Path(__file__).resolve().parent.parent / "img"
 
-# วิธีที่ 2: ใส่ Link รูปภาพจากอินเทอร์เน็ตโดยตรง (หากไม่มีไฟล์ในเครื่อง)
-image_url = "https://via.placeholder.com/180"  # เปลี่ยนเป็น URL รูปจริงได้เลย
+# ค้นหาไฟล์ชื่อ aa ไม่ว่าจะนามสกุล .jpg, .jpeg, หรือ .png
+for ext in [".jpg", ".jpeg", ".png", ".JPG", ".PNG"]:
+    photo_path = base_dir / f"aa{ext}"
+    if photo_path.exists():
+        photo_b64 = base64.b64encode(photo_path.read_bytes()).decode()
+        img_mime = "png" if ext.lower() == ".png" else "jpeg"
+        break
 
 # ==========================================
-# ส่วนข้อมูลผู้จัดทำและสถาบัน
+# ส่วนแสดงข้อมูลผู้จัดทำ
 # ==========================================
 col1, col2 = st.columns([1, 1])
 
 with col1:
     st.subheader("👤 ข้อมูลผู้จัดทำ")
     
-    # แสดงรูปภาพโปรไฟล์วงกลมแบบสวยงาม
     if photo_b64:
-        # ใช้รูปภาพจากไฟล์ในโปรเจกต์
-        img_src = f"aa.jpg,{photo_b64}"
+        # กำหนดรูปแบบ Data URI สำหรับ Base64 ให้ถูกต้อง
+        img_src = f"data:image/{img_mime};base64,{photo_b64}"
+        
+        st.markdown(
+            f'''
+            <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+                <img src="{img_src}" 
+                     style="width: 180px; 
+                            height: 180px; 
+                            border-radius: 50%; 
+                            object-fit: cover; 
+                            border: 4px solid #FF69B4; 
+                            box-shadow: 0px 4px 10px rgba(255,105,180,0.3);">
+            </div>
+            ''',
+            unsafe_allow_html=True
+        )
     else:
-        # ใช้รูปจาก URL หรือรูปสำรอง
-        img_src = image_url
+        st.warning("⚠️ ไม่พบรูปภาพ `aa` ในโฟลเดอร์ `img` กรุณาเช็กชื่อและตำแหน่งไฟล์")
 
-    st.markdown(
-        f'''
-        <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
-            <img src="{img_src}" 
-                 style="width: 180px; 
-                        height: 180px; 
-                        border-radius: 50%; 
-                        object-fit: cover; 
-                        border: 4px solid #FF69B4; 
-                        box-shadow: 0px 4px 10px rgba(0,0,0,0.15);">
-        </div>
-        ''',
-        unsafe_allow_html=True
-    )
-    
     st.markdown("""
     - **ชื่อ-นามสกุล:** ชิษณุพงศ์ เกตุพูนทอง
     - **รหัสนักศึกษา:** 664245004
