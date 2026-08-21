@@ -34,7 +34,7 @@ with col1:
     # แสดงรูปภาพโปรไฟล์วงกลมแบบสวยงาม
     if photo_b64:
         # ใช้รูปภาพจากไฟล์ในโปรเจกต์
-        img_src = f"data:image/jpeg;base64,{photo_b64}"
+        img_src = f"aa.jpg,{photo_b64}"
     else:
         # ใช้รูปจาก URL หรือรูปสำรอง
         img_src = image_url
