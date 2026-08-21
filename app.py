@@ -9,6 +9,59 @@ st.set_page_config(
     layout="wide"
 )
 
+# ==========================================
+# 🌸 เพิ่ม CSS แต่งสไตล์ธีมสีชมพู (Pink Theme)
+# ==========================================
+st.markdown("""
+    <style>
+    /* พื้นหลังหลักของแอป */
+    .stApp {
+        background-color: #FFF5F7;
+    }
+    
+    /* ตัวหนังสือหัวข้อ */
+    h1, h2, h3, h4, h5, h6 {
+        color: #D81B60 !important;
+    }
+    
+    /* ปุ่มกดประมวลผล */
+    div.stButton > button {
+        background-color: #FF69B4 !important;
+        color: white !important;
+        border-radius: 12px !important;
+        border: none !important;
+        font-weight: bold !important;
+        box-shadow: 0px 4px 10px rgba(255, 105, 180, 0.3) !important;
+    }
+    div.stButton > button:hover {
+        background-color: #FF1493 !important;
+        color: white !important;
+    }
+
+    /* ตกแต่งแถบ Slider และ Number Input */
+    div[data-baseweb="slider"] div {
+        color: #FF69B4 !important;
+    }
+    .stNumberInput input {
+        border-color: #FFB6C1 !important;
+    }
+    .stNumberInput input:focus {
+        border-color: #FF69B4 !important;
+        box-shadow: 0 0 5px rgba(255, 105, 180, 0.5) !important;
+    }
+
+    /* การ์ดสถิติ Metric */
+    div[data-testid="stMetricValue"] {
+        color: #C2185B !important;
+        font-size: 2.2rem !important;
+        font-weight: bold !important;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+# ==========================================
+# ส่วนของระบบเดิม
+# ==========================================
 @st.cache_resource
 def load_model_data():
     return joblib.load('model.pkl')
