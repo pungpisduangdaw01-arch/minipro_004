@@ -2,7 +2,7 @@ import base64
 from pathlib import Path
 import streamlit as st
 
-# ตั้งค่าหน้าเว็บให้สอดคล้องกับ Source 1 (layout="wide")
+# ตั้งค่าหน้าเว็บ
 st.set_page_config(page_title="ผู้พัฒนา | MiniProject", page_icon="📌", layout="wide")
 
 st.title("📌 ผู้พัฒนาโปรเจกต์")
@@ -10,11 +10,18 @@ st.caption("ข้อมูลผู้จัดทำ MiniProject Machine Learn
 
 st.markdown("---")
 
-# โหลดรูปภาพโปรไฟล์
+# ==========================================
+# จัดการรูปภาพผู้พัฒนา
+# ==========================================
+# วิธีที่ 1: โหลดจากไฟล์รูปภาพในเครื่อง (วางรูปไว้ที่assets/2.jpg)
 photo_b64 = ""
 photo_path = Path(__file__).resolve().parent.parent / "assets" / "2.jpg"
+
 if photo_path.exists():
     photo_b64 = base64.b64encode(photo_path.read_bytes()).decode()
+
+# วิธีที่ 2: ใส่ Link รูปภาพจากอินเทอร์เน็ตโดยตรง (หากไม่มีไฟล์ในเครื่อง)
+image_url = "https://via.placeholder.com/180"  # เปลี่ยนเป็น URL รูปจริงได้เลย
 
 # ==========================================
 # ส่วนข้อมูลผู้จัดทำและสถาบัน
@@ -24,16 +31,28 @@ col1, col2 = st.columns([1, 1])
 with col1:
     st.subheader("👤 ข้อมูลผู้จัดทำ")
     
-    # แสดงรูปโปรไฟล์ถ้ามีไฟล์
+    # แสดงรูปภาพโปรไฟล์วงกลมแบบสวยงาม
     if photo_b64:
-        st.markdown(
-            f'''
-            <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
-                <img src="data:image/jpeg;base64,{photo_b64}" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid #38BDF8;">
-            </div>
-            ''',
-            unsafe_allow_html=True
-        )
+        # ใช้รูปภาพจากไฟล์ในโปรเจกต์
+        img_src = f"data:image/jpeg;base64,{photo_b64}"
+    else:
+        # ใช้รูปจาก URL หรือรูปสำรอง
+        img_src = image_url
+
+    st.markdown(
+        f'''
+        <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+            <img src="{img_src}" 
+                 style="width: 180px; 
+                        height: 180px; 
+                        border-radius: 50%; 
+                        object-fit: cover; 
+                        border: 4px solid #FF69B4; 
+                        box-shadow: 0px 4px 10px rgba(0,0,0,0.15);">
+        </div>
+        ''',
+        unsafe_allow_html=True
+    )
     
     st.markdown("""
     - **ชื่อ-นามสกุล:** ชิษณุพงศ์ เกตุพูนทอง
