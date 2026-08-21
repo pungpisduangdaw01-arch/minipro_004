@@ -60,12 +60,4 @@ with col1:
     - **รหัสนักศึกษา:** 664245004
     - **หมู่เรียน:** Sec. 66/43
     """)
-
-with col2:
-    st.subheader("🎓 ข้อมูลวิชาและสถาบัน")
-    st.markdown("""
-    - **รายวิชา:** Mini Project Machine Learning
-    - **วัตถุประสงค์:** เพื่อพัฒนา Web Application ในการทำนายความเสี่ยงการพ้นสภาพนักศึกษา โดยประยุกต์ใช้โมเดล Machine Learning ร่วมกับ Streamlit Framework
-    """)
-
 st.markdown("---")
